@@ -22,7 +22,6 @@ async function linkForumTrail(payload, relatedTrailId) {
   if (payload.relatedTrail === undefined) return payload;
   if (payload.relatedTrail === 'General') return { ...payload, relatedTrailId: null };
 
-  // Existing API clients can still send a trail name. Link only unambiguous names.
   const matches = await Trail.find({ trailName: payload.relatedTrail }, '_id').limit(2).lean();
   return { ...payload, relatedTrailId: matches.length === 1 ? matches[0]._id : null };
 }
